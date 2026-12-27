@@ -1,0 +1,23 @@
+# Projeto Aprovação 2027 — Windows
+
+## O que é
+Aplicativo web instalável (PWA) com mapa mental expansível para Banco do Nordeste e Prefeitura de Paripueira. Inclui pesquisa, marcação de tópicos estudados, barra de progresso, anotações locais, backup/importação e impressão em PDF.
+
+## Como abrir no Windows
+1. Extraia a pasta `Projeto_Aprovacao_2027` para um local permanente.
+2. Dê dois cliques em `start_windows.bat`.
+3. O navegador abrirá `http://127.0.0.1:8765`.
+4. Para instalar no Windows, use Microsoft Edge: menu `...` > `Aplicativos` > `Instalar este site como um aplicativo` (a nomenclatura pode variar).
+5. Depois de instalado, o app poderá ser aberto pelo menu Iniciar como uma janela própria.
+
+## Requisitos
+- Windows 10/11.
+- Python 3 instalado e disponível pelo comando `py` ou `python`.
+- Microsoft Edge ou Chrome para instalar como aplicativo.
+- Não exige conta nem conexão permanente à internet depois do primeiro carregamento, desde que o cache do PWA tenha sido instalado.
+
+## Dados
+Marcações e anotações ficam no armazenamento local do navegador/perfil do usuário. Use `Exportar progresso` para criar um backup JSON e `Importar progresso` para restaurar.
+
+## Observação
+Este pacote é um PWA local, não um instalador MSI/EXE assinado. O arquivo BAT inicia o servidor local necessário para que o navegador reconheça a instalação PWA. O conteúdo do mapa é uma estrutura de estudos e deve ser atualizado quando os editais forem publicados.

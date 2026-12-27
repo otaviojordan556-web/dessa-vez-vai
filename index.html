@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#12243a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="application-name" content="Aprovação 2027">
+<link rel="icon" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Projeto Aprovação 2027</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#0b1220;--panel:#121e30;--panel2:#192940;--line:#2b405b;--text:#edf4ff;--muted:#a9bad0;--accent:#67a7ff;--green:#54d69a}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#0b1220,#101d30);color:var(--text);font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{padding:28px max(20px,calc((100% - 1180px)/2));background:#12243a;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:clamp(24px,4vw,38px)}header p{margin:6px 0 0;color:var(--muted)}
+main{max-width:1180px;margin:auto;padding:22px 18px 60px}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:#0d1928ee;padding:12px 0;z-index:5;backdrop-filter:blur(10px)}
+input[type=search]{flex:1;min-width:220px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px}
+button{background:#203754;color:var(--text);border:1px solid #395675;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:600}
+button:hover{background:#2b4b70}button.primary{background:#2368ad;border-color:#4389cf}
+.progress-wrap{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px}
+.track{height:9px;background:#26364b;border-radius:99px;overflow:hidden;margin-top:9px}.bar{height:100%;width:0;background:linear-gradient(90deg,#39b985,#8ce0b9);transition:width .2s}
+.branch{background:var(--panel);border:1px solid var(--line);border-radius:15px;margin:15px 0;overflow:hidden}
+.branch-head{padding:17px;background:linear-gradient(90deg,#172b43,#142338);border-bottom:1px solid var(--line)}
+.branch-head h2{margin:0;font-size:20px}.branch-status{color:#ffd28b;margin:4px 0;font-size:13px}
+.branch-actions{display:flex;gap:7px;margin-top:10px;flex-wrap:wrap}.branch-actions button{font-size:12px;padding:6px 9px}
+.node{margin:7px 12px;border-left:2px solid #2c4e72;padding-left:10px}
+.node-row{display:flex;align-items:center;gap:9px;min-height:39px;background:var(--panel2);border:1px solid #263d58;border-radius:9px;padding:6px 8px}
+.node input{accent-color:#57d59a;width:17px;height:17px;flex:none}
+.node-title{font-weight:600;cursor:pointer;flex:1}.node-title.leaf{cursor:default;font-weight:450}
+.toggle{padding:3px 10px;min-width:34px;background:#28496d}
+.children{padding:3px 0 5px 9px}.collapsed{display:none}
+.status{font-size:11px;color:#ffd28b;background:#4b3c22;padding:3px 7px;border-radius:99px}
+.hidden-search{display:none!important}
+.lower-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.panel h2{margin:0 0 8px;font-size:18px}.panel p,.hint{color:var(--muted);font-size:13px}
+textarea{width:100%;min-height:150px;resize:vertical;background:#0d1928;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;font:14px/1.5 inherit}
+.small{font-size:12px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+a{color:#8bc0ff}.source-list li{margin:6px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:700px){.lower-grid{grid-template-columns:1fr}.toolbar{position:static}.node{margin-left:6px}.status{display:none}}
+@media print{body{background:white;color:#111}.toolbar,.lower-grid,.branch-actions,.toggle{display:none}.branch,.node-row{break-inside:avoid;background:white;color:#111;border-color:#aaa}.children.collapsed{display:block}.branch-status,.small{color:#444}}
+
+/* Ajustes para Android e telas sensíveis ao toque */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+button,.node-title,.node input{touch-action:manipulation}
+button{min-height:42px}
+.node-row{min-height:48px;padding:8px 10px}
+.node input{width:21px;height:21px}
+.toggle{min-width:42px;min-height:40px;font-size:18px}
+textarea,input[type=search]{font-size:16px}
+header{padding-top:max(22px,env(safe-area-inset-top));}
+main{padding-bottom:max(42px,env(safe-area-inset-bottom))}
+@media(max-width:700px){
+ body{font-size:14px}
+ header{padding:20px 16px}
+ header p{font-size:13px}
+ main{padding:14px 10px 40px}
+ .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:8px 0}
+ .toolbar input[type=search]{grid-column:1/-1;min-width:0;width:100%}
+ .toolbar button{width:100%;padding:9px 6px;font-size:12px}
+ .progress-wrap{padding:12px;margin-bottom:14px}
+ .branch{margin:12px 0;border-radius:12px}
+ .branch-head{padding:13px}
+ .branch-head h2{font-size:17px}
+ .branch-actions button{min-height:38px}
+ .node{margin:7px 4px;padding-left:7px}
+ .node-row{gap:7px;padding:7px}
+ .node-title{font-size:13px;line-height:1.35}
+ .children{padding-left:5px}
+ .panel{padding:13px}
+ .lower-grid{gap:12px}
+ textarea{min-height:130px}
+}
+@media(min-width:701px){.toolbar{align-items:center}}
+</style></head>
+<body>
+<header><h1>🧠 Projeto Aprovação 2027</h1><p>Mapa mental interativo • Banco do Nordeste + Prefeitura de Paripueira</p></header>
+<main>
+<div class="toolbar">
+<input id="search" type="search" placeholder="Pesquisar matéria, assunto ou palavra-chave…">
+<button id="expandAll">Expandir tudo</button><button id="collapseAll">Recolher tudo</button>
+<button id="print">Imprimir / PDF</button><button id="installApp" class="primary" hidden>Instalar aplicativo</button>
+</div>
+<div class="progress-wrap"><div class="progress-top"><strong>Meu progresso de estudos</strong><span id="count">Calculando…</span></div><div class="track"><div class="bar" id="progress"></div></div></div>
+<div id="tree"></div>
+<div class="lower-grid">
+<section class="panel"><h2>📝 Meu caderno de anotações</h2><p>Registre dúvidas, resumos, metas e observações. O texto é salvo automaticamente neste celular.</p><textarea id="notes" placeholder="Ex.: Revisar CMN e Banco Central; fazer 10 questões de interpretação..."></textarea><div id="noteStatus" class="small">Salvamento automático ativado.</div></section>
+<section class="panel"><h2>💾 Backup do progresso</h2><p>Exporte suas marcações e anotações para guardar ou transferir para outro computador.</p><div class="actions"><button class="primary" id="export">Exportar progresso</button><button id="import">Importar progresso</button><input type="file" id="importFile" accept="application/json" hidden><button id="reset">Zerar marcações</button></div><p class="hint">As marcações e notas ficam armazenadas neste aparelho. Faça backup periodicamente.</p></section>
+</div>
+<section class="panel" style="margin-top:15px"><h2>📚 Como usar</h2><ol><li>Abra um ramo do mapa clicando no título ou no botão ＋.</li><li>Expanda os sub-ramos para chegar aos tópicos específicos.</li><li>Marque a caixa ao lado de cada tópico quando terminar de estudá-lo.</li><li>Use a pesquisa para encontrar rapidamente uma matéria.</li><li>Registre dúvidas no caderno de anotações e exporte seu progresso.</li></ol><p class="hint">Atenção: os conteúdos de Paripueira são trilhas preparatórias; o novo edital ainda precisa confirmar cargos e disciplinas. No BNB, a FGV está contratada, mas o edital de 2027 ainda pode alterar conteúdo e formato.</p></section>
+</main><footer>Projeto de estudos pessoal • Atualize o conteúdo quando os editais oficiais forem publicados.</footer>
+<script src="app.js"></script>
+</body></html>

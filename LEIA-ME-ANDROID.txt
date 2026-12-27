@@ -1,0 +1,41 @@
+PROJETO APROVAÇÃO 2027 — VERSÃO ANDROID
+
+O QUE É
+Esta é uma versão PWA: um aplicativo web que pode ser instalado na tela inicial do Android,
+abrir em janela própria e funcionar offline depois do primeiro carregamento.
+
+IMPORTANTE
+Para instalar um PWA no Android, os arquivos precisam estar publicados em um endereço HTTPS.
+Este ZIP contém o aplicativo, mas não o hospeda automaticamente e não é um APK.
+
+COMO COLOCAR NO AR (opção gratuita: GitHub Pages)
+1. No computador, entre em https://github.com e crie uma conta, se ainda não tiver.
+2. Crie um repositório público chamado aprovacao-2027.
+3. Envie TODOS os arquivos desta pasta para a raiz do repositório.
+4. No repositório, abra Settings > Pages.
+5. Em Build and deployment, selecione Deploy from a branch.
+6. Escolha a branch main e a pasta /(root), depois salve.
+7. Aguarde a publicação. O GitHub mostrará um endereço HTTPS para o app.
+
+COMO INSTALAR NO ANDROID
+1. Abra o endereço HTTPS publicado no Google Chrome do celular.
+2. Aguarde o carregamento completo.
+3. Toque no menu ⋮ do Chrome.
+4. Escolha "Instalar aplicativo" ou "Adicionar à tela inicial".
+5. Confirme. O ícone Aprovação 2027 aparecerá na tela inicial.
+
+RECURSOS
+- Mapa mental expansível para BNB e Paripueira.
+- Pesquisa de assuntos.
+- Marcação de tópicos estudados e barra de progresso.
+- Caderno de anotações com salvamento local.
+- Exportação/importação do progresso.
+- Uso offline após a primeira abertura bem-sucedida.
+
+SEU PROGRESSO
+As marcações e anotações ficam no armazenamento do navegador/aplicativo neste aparelho.
+Use "Exportar progresso" para criar um backup. Para levar os dados a outro aparelho,
+use "Importar progresso".
+
+OBSERVAÇÃO
+Se você alterar os arquivos e publicar novamente, atualize a página no celular.
